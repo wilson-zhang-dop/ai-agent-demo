@@ -1,0 +1,49 @@
+# AI Agent Configuration
+# =====================
+# Copy this file to config.local.yaml and modify as needed.
+
+# LLM Provider Settings
+llm:
+  # Provider: "openai", "azure_openai", or "custom"
+  provider: "openai"
+
+  # Model name (e.g., gpt-4o, gpt-4o-mini, gpt-3.5-turbo)
+  model: "gpt-4o-mini"
+
+  # API key (can also be set via OPENAI_API_KEY env var)
+  api_key: ""
+
+  # Base URL for custom/compatible APIs (e.g., local LLM servers, proxy)
+  # Leave empty to use OpenAI's default endpoint
+  base_url: ""
+
+  # Azure OpenAI specific settings
+  azure:
+    api_version: "2024-02-01"
+    deployment_name: ""
+    endpoint: ""
+
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 4096
+  top_p: 1.0
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+
+# Agent Settings
+agent:
+  # System prompt for the agent
+  system_prompt: |
+    You are a helpful AI assistant with access to tools.
+    When you need to perform actions, use the available tools.
+    Always think step by step before acting.
+    Provide clear and concise responses.
+
+  # Maximum number of tool-calling iterations per conversation turn
+  max_iterations: 10
+
+  # Whether to stream responses
+  stream: true
+
+  # Verbose mode - print detailed logs
+  verbose: false
